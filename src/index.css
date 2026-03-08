@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-bg-start: var(--color-bg-start);
+  --color-bg-end: var(--color-bg-end);
+  --color-glass-border: var(--color-glass-border);
+  --color-glass-bg: var(--color-glass-bg);
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* Force Dark Brown Theme Globally */
+  --color-primary: #FDFBF7;    /* Cream Text */
+  --color-secondary: #D7CCC8;  /* Light Grayish Brown */
+  --color-accent: #D3A376;     /* Gold/Caramel Accent */
+  --color-bg-start: #2D1B19;   /* Dark Coffee */
+  --color-bg-end: #3E2522;     /* Rich Brown */
+  
+  --color-glass-bg: rgba(45, 27, 25, 0.4);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Removed media query for dark mode since we are enforcing it */
+
+body {
+  background: linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-end) 100%);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Removed transition since theme is static now */
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+.glass-card {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--color-glass-border);
+  color: var(--color-primary);
+}
+
+.glass-input::placeholder {
+  color: var(--color-secondary);
+  opacity: 0.7;
+}
+
+/* Scrollbar hiding for clean UI */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
